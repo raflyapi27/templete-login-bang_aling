@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="pragma" content="no-cache" />
+    <meta http-equiv="expires" content="-1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Internet hotspot - Log in</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="ie-fixMinHeight">
+        <div class="main">
+            <div class="wrap animated fadeIn"
+                style="border-radius: 10px; backdrop-filter: blur(2px); background-color:rgb(255, 251, 243);">
+                <form name="login" action="$(link-login-only)" method="post" $(if chap-id) onSubmit="return doLogin()"
+                    $(endif)>
+                    <input type="hidden" name="dst" value="$(link-orig)" />
+                    <input type="hidden" name="popup" value="true" />
+                    <center><img id="animrdm" src="images/logo-bang.png" height="150px" /></center>
+                    <h1 style="color: rgb(44, 33, 1);">WIFI BANG ALING</h1>
+                    <p class="info $(if error)alert$(endif)">
+                        $(if error == "")SELAMAT DATANG $(if trial == 'yes')<br />Free trial available, <a
+                            href="$(link-login-only)?dst=$(link-orig-esc)&amp;username=T-$(mac-esc)">click
+                            here</a>.$(endif)
+                        $(endif)
+                        $(if error)username atau password anda salah!$(endif)
+                    </p>
+                    <div class="cara">
+                        <h2>Cara Terhubung ke Jaringan</h2>
+                        <p>1. Pastikan Menggunakan MAC Perangkat</p>
+                        <p>2. Masuk Ke Halaman Login</p>
+                        <p>3. Masukkan Voucher yang udh dibeli</p>
+                        <p>4. Tekan LOGIN</p>
+                        <p class="infoku">* jika ingin melupakan kode lama, lupakan jaringan dan login ulang dengan
+                            kode baru.</p>
+                    </div>
+                    <p class="pembuka">Masukkan Voucher Disini :</p>
+                    $(if chap-id)
+                    <form name="login" onsubmit="return doLogin();">
+                        <label>
+                            <img class="ico" src="img/user.svg" alt="#" />
+                            <input name="username" id="username" type="text" value="$(username)" placeholder="Username" />
+                            <input name="password" id="password" type="hidden" placeholder="Password" />
+                        </label>
+                        <!-- <label>
+                            <img class="ico" src="img/password.svg" alt="Password Icon" />
+                            <input name="password" type="password" placeholder="Password" required />
+                        </label> -->
+                        <input type="submit" value="LOGIN" />
+                        <div >
+                            <p style="font-size: 0.7rem; text-align: center; margin-top: 1rem;">jika ada kendala, silahkan melapor ke kami</p>
+                        </div>
+                    </form>
+                    <script src="/md5.js"></script>
+                    <script type="text/javascript">
+                        function doLogin() {
+                            document.sendin.username.value = document.login.username.value;
+                            document.sendin.password.value = hexMD5('$(chap-id)' + document.login.password.value + '$(chap-challenge)');
+                            document.sendin.submit();
+                            return false;
+                        }
+
+                        var input1 = document.getElementById('username');
+                        var input2 = document.getElementById('password');
+                        var updateInputs = function () {
+                            input2.value = input1.value;
+                        }
+                        if (input1.addEventListener) {
+                            input1.addEventListener('keyup', function () {
+                                updateInputs();
+                            });
+                        } else if (input1.attachEvent) { // support IE
+                            input1.attachEvent('onkeyup', function () {
+                                updateInputs();
+                            });
+                        }
+
+                    </script>
+                    $(endif)
+
+                    <!-- <footer>dibuat// roox.1k</footer> -->
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
